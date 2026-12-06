@@ -28,6 +28,32 @@
     const chaptersFooter=document.querySelector('.footer');
     const chaptersBack=$('globalChaptersBack');
     const chapterChoices=[...document.querySelectorAll('.global-chapter-choice')];
+    const coverInput=$('chapterOneCoverInput');
+    const coverChoose=$('chapterOneCoverChoose');
+    const firstChapter=chapterChoices[0];
+    const COVER_KEY='delta-rpg-chapter-one-cover';
+    function applyChapterCover(src){
+      if(!src)return;
+      firstChapter.classList.add('custom-cover');
+      firstChapter.style.setProperty('--chapter-cover','linear-gradient(180deg,rgba(4,5,22,.05),rgba(4,5,22,.28)),url("'+src.replace(/"/g,'%22')+'")');
+    }
+    try{applyChapterCover(localStorage.getItem(COVER_KEY));}catch(_){ }
+    coverChoose?.addEventListener('click',()=>coverInput?.click());
+    coverInput?.addEventListener('change',()=>{
+      const file=coverInput.files?.[0];
+      if(!file)return;
+      if(!/^image\/(png|jpeg|webp)$/.test(file.type)){ $('globalChaptersStatus').textContent='ESCOLHA UMA IMAGEM PNG, JPG OU WEBP.';return; }
+      if(file.size>8*1024*1024){ $('globalChaptersStatus').textContent='A IMAGEM DEVE TER NO MÁXIMO 8 MB.';return; }
+      const reader=new FileReader();
+      reader.onload=()=>{
+        try{
+          localStorage.setItem(COVER_KEY,String(reader.result));
+          applyChapterCover(String(reader.result));
+          $('globalChaptersStatus').textContent='CAPA DO CAPÍTULO 1 ATUALIZADA.';
+        }catch(_){$('globalChaptersStatus').textContent='A IMAGEM É GRANDE DEMAIS PARA SER SALVA.'}
+      };
+      reader.readAsDataURL(file);
+    });
     function showChapters(show){
       chaptersScreen.hidden=!show;
       chaptersMain.hidden=show;
