@@ -32,32 +32,12 @@
     const coverChoose=$('chapterOneCoverChoose');
     const firstChapter=chapterChoices[0];
     const COVER_KEY='delta-rpg-chapter-one-cover';
-    const COVER_POSITION_KEY='delta-rpg-chapter-one-position';
     function applyChapterCover(src){
       if(!src)return;
       firstChapter.classList.add('custom-cover');
       firstChapter.style.setProperty('--chapter-cover','linear-gradient(180deg,rgba(4,5,22,.05),rgba(4,5,22,.28)),url("'+src.replace(/"/g,'%22')+'")');
     }
-    const coverEditor=$('coverPositionEditor');
-    const posX=$('coverPosX'),posY=$('coverPosY'),coverZoom=$('coverZoom');
-    function applyCoverPosition(){
-      const x=Number(posX?.value||0),y=Number(posY?.value||0),zoom=Number(coverZoom?.value||100);
-      firstChapter.style.setProperty('--chapter-position-x',x+'%');
-      firstChapter.style.setProperty('--chapter-position-y',y+'%');
-      firstChapter.style.setProperty('--chapter-zoom',zoom/100);
-      firstChapter.style.backgroundPosition='calc(50% + '+x+'%) calc(50% + '+y+'%)';
-      firstChapter.style.backgroundSize=(zoom)+'%';
-      try{localStorage.setItem(COVER_POSITION_KEY,JSON.stringify({x,y,zoom}))}catch(_){ }
-    }
-    try{
-      const saved=JSON.parse(localStorage.getItem(COVER_POSITION_KEY)||'null');
-      if(saved){if(posX)posX.value=String(saved.x);if(posY)posY.value=String(saved.y);if(coverZoom)coverZoom.value=String(saved.zoom)}
-    }catch(_){ }
     try{applyChapterCover(localStorage.getItem(COVER_KEY));}catch(_){ }
-    applyCoverPosition();
-    $('chapterOneCoverEditor')?.addEventListener('click',()=>{coverEditor.hidden=!coverEditor.hidden});
-    [$('coverPosX'),$('coverPosY'),$('coverZoom')].forEach(control=>control?.addEventListener('input',applyCoverPosition));
-    $('coverCenter')?.addEventListener('click',()=>{if(posX)posX.value='0';if(posY)posY.value='0';if(coverZoom)coverZoom.value='100';applyCoverPosition();$('globalChaptersStatus').textContent='CAPA CENTRALIZADA.'});
     coverChoose?.addEventListener('click',()=>coverInput?.click());
     coverInput?.addEventListener('change',()=>{
       const file=coverInput.files?.[0];
