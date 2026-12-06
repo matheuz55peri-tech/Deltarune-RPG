@@ -126,7 +126,8 @@ main{padding-top:46px}
 .global-chapters{min-height:calc(100vh - 190px);padding:48px 0 64px}
 .global-chapters-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
 .global-chapters-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.global-chapter-choice.custom-cover{background-image:var(--chapter-cover)!important;background-position:49% top!important;background-size:cover!important}
+.global-chapter-choice.custom-cover{background-image:var(--chapter-cover)!important;background-position:center!important;background-size:cover!important}
+.global-chapter-choice.chapter-one-cover.custom-cover{background-position:49% top!important}
 .global-chapters-title{font:16px/1.8 'Press Start 2P',monospace;color:#fff;text-shadow:0 0 18px rgba(255,76,108,.55)}
 .global-chapters-subtitle{margin-top:13px;color:#c4bfd9;font-size:12px;letter-spacing:.13em}
 .global-chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px;margin:34px auto 0}
@@ -422,7 +423,7 @@ html[data-theme="forest"] .files-shell{--file-accent:#8ef5cb;--file-border:rgba(
     <section class="global-chapters" id="globalChapterScreen" hidden aria-labelledby="globalChaptersTitle">
       <div class="global-chapters-head">
         <div><h1 class="global-chapters-title" id="globalChaptersTitle">CAPÍTULOS</h1><p class="global-chapters-subtitle">ESCOLHA UM CAPÍTULO</p></div>
-        <div class="global-chapters-actions"><input type="file" id="chapterOneCoverInput" accept="image/png,image/jpeg,image/webp" hidden aria-label="Escolher capa do capítulo 1"><button type="button" class="reset-top" id="chapterOneCoverChoose">▣ ALTERAR CAPA</button><button type="button" class="reset-top" id="globalChaptersBack">← VOLTAR</button></div>
+        <div class="global-chapters-actions"><input type="file" id="chapterCoverInput" accept="image/png,image/jpeg,image/webp" hidden aria-label="Escolher capa do capítulo"><button type="button" class="reset-top" id="chapterCoverChoose">▣ ALTERAR CAPA</button><button type="button" class="reset-top" id="globalChaptersBack">← VOLTAR</button></div>
       </div>
       <div class="global-chapter-grid" role="group" aria-label="Capítulos disponíveis">
         <button type="button" class="global-chapter-choice chapter-one-cover" aria-label="Selecionar capítulo 1, sem nome" aria-pressed="false"><span class="global-chapter-number" aria-hidden="true">01</span></button>
@@ -2684,7 +2685,7 @@ backupBootFinished=true;
 <script src="./assets/menu-sounds-v9.js?v=9" defer></script>
 <script src="./assets/automatic-backups.js?v=1" defer></script>
 <script src="./assets/live-packet-channel.js?v=1" defer></script>
-<script src="./assets/live-sync.js?v=20" defer></script>
+<script src="./assets/live-sync.js?v=22" defer></script>
 <script src="./assets/secret-loot.js?v=23" defer></script>
 <script src="./assets/document-mural.js?v=10" defer></script>
 <script src="./assets/owner-share.js?v=2" defer></script>

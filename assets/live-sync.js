@@ -28,16 +28,19 @@
     const chaptersFooter=document.querySelector('.footer');
     const chaptersBack=$('globalChaptersBack');
     const chapterChoices=[...document.querySelectorAll('.global-chapter-choice')];
-    const coverInput=$('chapterOneCoverInput');
-    const coverChoose=$('chapterOneCoverChoose');
-    const firstChapter=chapterChoices[0];
-    const COVER_KEY='delta-rpg-chapter-one-cover';
-    function applyChapterCover(src){
-      if(!src)return;
-      firstChapter.classList.add('custom-cover');
-      firstChapter.style.setProperty('--chapter-cover','linear-gradient(180deg,rgba(4,5,22,.05),rgba(4,5,22,.28)),url("'+src.replace(/"/g,'%22')+'")');
+    const coverInput=$('chapterCoverInput');
+    const coverChoose=$('chapterCoverChoose');
+    let selectedChapterIndex=0;
+    const coverKey=index=>'delta-rpg-chapter-'+(index+1)+'-cover';
+    function applyChapterCover(index,src){
+      if(!src||!chapterChoices[index])return;
+      const chapter=chapterChoices[index];
+      chapter.classList.add('custom-cover');
+      chapter.style.setProperty('--chapter-cover','linear-gradient(180deg,rgba(4,5,22,.05),rgba(4,5,22,.28)),url("'+src.replace(/"/g,'%22')+'")');
     }
-    try{applyChapterCover(localStorage.getItem(COVER_KEY));}catch(_){ }
+    chapterChoices.forEach((chapter,index)=>{
+      try{applyChapterCover(index,localStorage.getItem(coverKey(index)))}catch(_){ }
+    });
     coverChoose?.addEventListener('click',()=>coverInput?.click());
     coverInput?.addEventListener('change',()=>{
       const file=coverInput.files?.[0];
@@ -47,9 +50,9 @@
       const reader=new FileReader();
       reader.onload=()=>{
         try{
-          localStorage.setItem(COVER_KEY,String(reader.result));
-          applyChapterCover(String(reader.result));
-          $('globalChaptersStatus').textContent='CAPA DO CAPÍTULO 1 ATUALIZADA.';
+          localStorage.setItem(coverKey(selectedChapterIndex),String(reader.result));
+          applyChapterCover(selectedChapterIndex,String(reader.result));
+          $('globalChaptersStatus').textContent='CAPA DO CAPÍTULO '+String(selectedChapterIndex+1).padStart(2,'0')+' ATUALIZADA.';
         }catch(_){$('globalChaptersStatus').textContent='A IMAGEM É GRANDE DEMAIS PARA SER SALVA.'}
       };
       reader.readAsDataURL(file);
@@ -65,6 +68,7 @@
     chaptersBtn.addEventListener('click',()=>showChapters(chaptersScreen.hidden));
     chaptersBack.addEventListener('click',()=>showChapters(false));
     chapterChoices.forEach((choice,index)=>choice.addEventListener('click',()=>{
+      selectedChapterIndex=index;
       chapterChoices.forEach(item=>{
         const selected=item===choice;
         item.classList.toggle('selected',selected);
