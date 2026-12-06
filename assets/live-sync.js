@@ -16,6 +16,37 @@
     if(anchor)anchor.insertAdjacentElement('afterend',btn);
     else document.body.prepend(btn);
 
+    const chaptersBtn=document.createElement('button');
+    chaptersBtn.id='deltaChaptersToggle';chaptersBtn.className='reset-top';
+    chaptersBtn.type='button';chaptersBtn.textContent='▤ CAPÍTULOS';
+    chaptersBtn.setAttribute('aria-controls','globalChapterScreen');
+    chaptersBtn.setAttribute('aria-expanded','false');
+    btn.insertAdjacentElement('afterend',chaptersBtn);
+
+    const chaptersScreen=$('globalChapterScreen');
+    const chaptersMain=document.querySelector('main');
+    const chaptersFooter=document.querySelector('.footer');
+    const chaptersBack=$('globalChaptersBack');
+    const chapterChoices=[...document.querySelectorAll('.global-chapter-choice')];
+    function showChapters(show){
+      chaptersScreen.hidden=!show;
+      chaptersMain.hidden=show;
+      chaptersFooter.hidden=show;
+      chaptersBtn.setAttribute('aria-expanded',String(show));
+      if(show)chaptersBack.focus();
+      else chaptersBtn.focus();
+    }
+    chaptersBtn.addEventListener('click',()=>showChapters(chaptersScreen.hidden));
+    chaptersBack.addEventListener('click',()=>showChapters(false));
+    chapterChoices.forEach((choice,index)=>choice.addEventListener('click',()=>{
+      chapterChoices.forEach(item=>{
+        const selected=item===choice;
+        item.classList.toggle('selected',selected);
+        item.setAttribute('aria-pressed',String(selected));
+      });
+      $('globalChaptersStatus').textContent='CAPÍTULO '+String(index+1).padStart(2,'0')+' SELECIONADO';
+    }));
+
     const dialog=document.createElement('dialog');
     dialog.id='deltaLiveDialog';
     dialog.innerHTML=[
