@@ -28,35 +28,6 @@
     const chaptersFooter=document.querySelector('.footer');
     const chaptersBack=$('globalChaptersBack');
     const chapterChoices=[...document.querySelectorAll('.global-chapter-choice')];
-    const coverInput=$('chapterCoverInput');
-    const coverChoose=$('chapterCoverChoose');
-    let selectedChapterIndex=0;
-    const coverKey=index=>'delta-rpg-chapter-'+(index+1)+'-cover';
-    function applyChapterCover(index,src){
-      if(!src||!chapterChoices[index])return;
-      const chapter=chapterChoices[index];
-      chapter.classList.add('custom-cover');
-      chapter.style.setProperty('--chapter-cover','linear-gradient(180deg,rgba(4,5,22,.05),rgba(4,5,22,.28)),url("'+src.replace(/"/g,'%22')+'")');
-    }
-    chapterChoices.forEach((chapter,index)=>{
-      try{applyChapterCover(index,localStorage.getItem(coverKey(index)))}catch(_){ }
-    });
-    coverChoose?.addEventListener('click',()=>coverInput?.click());
-    coverInput?.addEventListener('change',()=>{
-      const file=coverInput.files?.[0];
-      if(!file)return;
-      if(!/^image\/(png|jpeg|webp)$/.test(file.type)){ $('globalChaptersStatus').textContent='ESCOLHA UMA IMAGEM PNG, JPG OU WEBP.';return; }
-      if(file.size>8*1024*1024){ $('globalChaptersStatus').textContent='A IMAGEM DEVE TER NO MÁXIMO 8 MB.';return; }
-      const reader=new FileReader();
-      reader.onload=()=>{
-        try{
-          localStorage.setItem(coverKey(selectedChapterIndex),String(reader.result));
-          applyChapterCover(selectedChapterIndex,String(reader.result));
-          $('globalChaptersStatus').textContent='CAPA DO CAPÍTULO '+String(selectedChapterIndex+1).padStart(2,'0')+' ATUALIZADA.';
-        }catch(_){$('globalChaptersStatus').textContent='A IMAGEM É GRANDE DEMAIS PARA SER SALVA.'}
-      };
-      reader.readAsDataURL(file);
-    });
     function showChapters(show){
       chaptersScreen.hidden=!show;
       chaptersMain.hidden=show;
@@ -68,7 +39,6 @@
     chaptersBtn.addEventListener('click',()=>showChapters(chaptersScreen.hidden));
     chaptersBack.addEventListener('click',()=>showChapters(false));
     chapterChoices.forEach((choice,index)=>choice.addEventListener('click',()=>{
-      selectedChapterIndex=index;
       chapterChoices.forEach(item=>{
         const selected=item===choice;
         item.classList.toggle('selected',selected);
