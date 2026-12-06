@@ -126,7 +126,7 @@ main{padding-top:46px}
 .global-chapters{min-height:calc(100vh - 190px);padding:48px 0 64px}
 .global-chapters-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
 .global-chapters-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.global-chapter-choice.custom-cover{background-image:var(--chapter-cover)!important;background-position:center bottom!important;background-size:cover!important}
+.global-chapter-choice.custom-cover{background-image:var(--chapter-cover)!important;background-position:center 58%!important;background-size:cover!important}
 .global-chapters-title{font:16px/1.8 'Press Start 2P',monospace;color:#fff;text-shadow:0 0 18px rgba(255,76,108,.55)}
 .global-chapters-subtitle{margin-top:13px;color:#c4bfd9;font-size:12px;letter-spacing:.13em}
 .global-chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px;margin:34px auto 0}
@@ -135,9 +135,9 @@ main{padding-top:46px}
 .global-chapter-choice:before{top:14px;left:15px}.global-chapter-choice:after{right:15px;bottom:14px}
 .global-chapter-choice:hover,.global-chapter-choice.selected{border-color:#ff526f;background:linear-gradient(145deg,rgba(98,17,40,.72),rgba(20,7,28,.96));box-shadow:inset 0 0 0 4px rgba(255,255,255,.035),0 0 24px rgba(255,50,87,.16)}
 .global-chapter-choice:hover{transform:translateY(-2px)}
-.global-chapter-choice.chapter-one-cover{background-image:linear-gradient(180deg,rgba(4,5,22,.05),rgba(4,5,22,.28)),url('./assets/themes/blue-garden.webp');background-size:cover;background-position:center bottom}
+.global-chapter-choice.chapter-one-cover{background-image:linear-gradient(180deg,rgba(4,5,22,.05),rgba(4,5,22,.28)),url('./assets/themes/blue-garden.webp');background-size:cover;background-position:center 58%}
 .global-chapter-choice.chapter-one-cover.selected{box-shadow:inset 0 0 0 4px rgba(255,255,255,.2),0 0 28px rgba(255,62,97,.38)}
-.global-chapter-choice.chapter-one-cover .global-chapter-number{color:#fff;background:rgba(4,4,20,.38);padding:15px 12px 13px;text-shadow:0 3px 18px #000,0 0 14px rgba(177,233,255,.8)}
+.global-chapter-choice.chapter-one-cover .global-chapter-number{z-index:2;color:#fff;background:rgba(4,4,20,.62);padding:15px 12px 13px;border:1px solid rgba(255,255,255,.22);text-shadow:0 3px 18px #000,0 0 14px rgba(177,233,255,.8)}
 .global-chapter-number{font:20px 'Press Start 2P',monospace;text-shadow:0 0 20px rgba(255,91,119,.56)}
 .global-chapters-status{min-height:20px;margin-top:20px;text-align:center;color:#ffb1c0;font:9px/1.8 'Press Start 2P',monospace}
 @media(max-width:550px){.global-chapters{padding:30px 0 45px}.global-chapters-head{align-items:center}.global-chapters-title{font-size:12px}.global-chapters-subtitle{font-size:10px}.global-chapter-grid{gap:10px;margin-top:24px}.global-chapter-choice{min-height:130px}.global-chapter-number{font-size:15px}}
@@ -2684,7 +2684,7 @@ backupBootFinished=true;
 <script src="./assets/menu-sounds-v9.js?v=9" defer></script>
 <script src="./assets/automatic-backups.js?v=1" defer></script>
 <script src="./assets/live-packet-channel.js?v=1" defer></script>
-<script src="./assets/live-sync.js?v=16" defer></script>
+<script src="./assets/live-sync.js?v=17" defer></script>
 <script src="./assets/secret-loot.js?v=23" defer></script>
 <script src="./assets/document-mural.js?v=10" defer></script>
 <script src="./assets/owner-share.js?v=2" defer></script>
