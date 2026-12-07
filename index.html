@@ -122,6 +122,13 @@
 /* DELTA V3 - mantém a disposição da ficha original */
 :root{--soul-color:transparent;--soul-glow:rgba(255,255,255,.12)}
 main{padding-top:46px}
+body.chapter-switching .container{filter:blur(9px) brightness(.78);transform:scale(.985);transition:filter .32s ease,transform .32s ease}
+body.chapter-switching:before{filter:blur(8px);transition:filter .32s ease}
+.chapter-transition-card{position:fixed;z-index:10020;border:3px solid #e4deff;box-shadow:0 0 30px rgba(255,82,111,.38);background-repeat:no-repeat;background-position:center;background-size:cover;pointer-events:none}
+.chapter-two-gif{position:fixed;right:18px;bottom:-2px;width:min(38vw,520px);max-height:38vh;object-fit:contain;object-position:right bottom;opacity:.30;z-index:3;pointer-events:none;image-rendering:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.28))}
+.chapter-two-gif[hidden]{display:none!important}
+@media(max-width:740px){.chapter-two-gif{width:min(58vw,360px);right:8px;bottom:0}}
+@media(prefers-reduced-motion:reduce){.chapter-transition-card{display:none!important}}
 .global-chapters[hidden],main[hidden],.footer[hidden]{display:none!important}
 .global-chapters{min-height:calc(100vh - 190px);padding:48px 0 64px}
 .global-chapters-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
@@ -414,6 +421,7 @@ html[data-theme="forest"] .files-shell{--file-accent:#8ef5cb;--file-border:rgba(
   </div>
 </dialog>
   <div class="scanlines" aria-hidden="true"></div>
+  <img class="chapter-two-gif" id="chapterTwoGif" src="./assets/chapter-covers/chapter-2.gif" alt="" aria-hidden="true" hidden>
   <div class="container">
     <header>
       <a class="brand" href="#top" aria-label="Início da ficha">
@@ -2691,7 +2699,7 @@ backupBootFinished=true;
 <script src="./assets/menu-sounds-v9.js?v=9" defer></script>
 <script src="./assets/automatic-backups.js?v=1" defer></script>
 <script src="./assets/live-packet-channel.js?v=1" defer></script>
-<script src="./assets/live-sync.js?v=30" defer></script>
+<script src="./assets/live-sync.js?v=32" defer></script>
 <script src="./assets/secret-loot.js?v=23" defer></script>
 <script src="./assets/document-mural.js?v=10" defer></script>
 <script src="./assets/owner-share.js?v=2" defer></script>

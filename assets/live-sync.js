@@ -38,14 +38,37 @@
     }
     chaptersBtn.addEventListener('click',()=>showChapters(chaptersScreen.hidden));
     chaptersBack.addEventListener('click',()=>showChapters(false));
+    const chapterGif=$('chapterTwoGif');
+    const CHAPTER_KEY='delta-rpg-selected-chapter';
+    function applyChapter(index){
+      try{localStorage.setItem(CHAPTER_KEY,String(index+1))}catch(_){ }
+      if(index===0){
+        document.documentElement.dataset.theme='classic';
+        delete document.documentElement.dataset.themeScene;
+        if(chapterGif)chapterGif.hidden=true;
+        try{const world=JSON.parse(localStorage.getItem('delta-rpg-worlds-v9')||'{}');world.theme='classic';localStorage.setItem('delta-rpg-worlds-v9',JSON.stringify(world));const old=JSON.parse(localStorage.getItem('delta-rpg-appearance-v1')||'{}');old.theme='classic';localStorage.setItem('delta-rpg-appearance-v1',JSON.stringify(old));}catch(_){ }
+      }else if(index===1){
+        if(chapterGif)chapterGif.hidden=false;
+      }
+    }
+    try{const saved=Number(localStorage.getItem(CHAPTER_KEY));if(saved===1)applyChapter(0);if(saved===2)applyChapter(1)}catch(_){ }
     chapterChoices.forEach((choice,index)=>choice.addEventListener('click',()=>{
       if(index>=2){$('globalChaptersStatus').textContent='CAPÍTULO '+String(index+1).padStart(2,'0')+' BLOQUEADO.';return;}
-      chapterChoices.forEach(item=>{
-        const selected=item===choice;
-        item.classList.toggle('selected',selected);
-        item.setAttribute('aria-pressed',String(selected));
-      });
-      $('globalChaptersStatus').textContent='CAPÍTULO '+String(index+1).padStart(2,'0')+' SELECIONADO';
+      const rect=choice.getBoundingClientRect();
+      const style=getComputedStyle(choice);
+      const transitionCard=document.createElement('div');
+      transitionCard.className='chapter-transition-card';
+      Object.assign(transitionCard.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',backgroundImage:style.backgroundImage,backgroundPosition:style.backgroundPosition,backgroundSize:style.backgroundSize});
+      document.body.append(transitionCard);document.body.classList.add('chapter-switching');
+      transitionCard.animate([
+        {left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',borderRadius:'0px'},
+        {left:'-2vw',top:'-2vh',width:'104vw',height:'104vh',borderRadius:'0px'}
+      ],{duration:680,easing:'cubic-bezier(.65,.05,.36,1)',fill:'forwards'});
+      setTimeout(()=>{
+        chapterChoices.forEach(item=>{const selected=item===choice;item.classList.toggle('selected',selected);item.setAttribute('aria-pressed',String(selected));});
+        applyChapter(index);$('globalChaptersStatus').textContent='CAPÍTULO '+String(index+1).padStart(2,'0')+' SELECIONADO';showChapters(false);
+      },420);
+      setTimeout(()=>{transitionCard.remove();document.body.classList.remove('chapter-switching');},760);
     }));
 
     const dialog=document.createElement('dialog');
