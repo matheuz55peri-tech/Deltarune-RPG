@@ -39,6 +39,7 @@
     chaptersBtn.addEventListener('click',()=>showChapters(chaptersScreen.hidden));
     chaptersBack.addEventListener('click',()=>showChapters(false));
     chapterChoices.forEach((choice,index)=>choice.addEventListener('click',()=>{
+      if(index>=2){$('globalChaptersStatus').textContent='CAPÍTULO '+String(index+1).padStart(2,'0')+' BLOQUEADO.';return;}
       chapterChoices.forEach(item=>{
         const selected=item===choice;
         item.classList.toggle('selected',selected);
