@@ -38,6 +38,14 @@
   const password=gate.querySelector('#deltaSecretPassword'),error=gate.querySelector('#deltaSecretGateError');
   gate.querySelector('#deltaSecretGateCancel').addEventListener('click',()=>gate.close());
   eye.addEventListener('click',()=>{password.value='';error.textContent='';gate.showModal();password.focus();});
+  const secretSoul=document.querySelector('.portrait .soul-wrap');
+  let soulTaps=0,lastSoulTap=0;
+  secretSoul?.addEventListener('click',()=>{
+   const now=performance.now();
+   if(now-lastSoulTap>5000)soulTaps=0;
+   lastSoulTap=now;
+   if(++soulTaps===5){soulTaps=0;eye.click();}
+  });
     attributesShortcut.addEventListener('click',()=>{
      document.querySelector('.rpg-tab[data-tab="sheet"]')?.click();
       requestAnimationFrame(()=>document.dispatchEvent(new CustomEvent('delta-rpg:toggle-secret-attributes')));

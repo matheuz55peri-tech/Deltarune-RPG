@@ -21,7 +21,7 @@
  function nextRound(){const colors=['pink','cyan','gold','violet'];sequence.push(colors[Math.floor(Math.random()*colors.length)]);play()}
  function updateSelection(){
   count.textContent=selected.size+' de 3 selecionados';
-  document.getElementById('confirmSelection').disabled=selected.size!==3;
+  document.getElementById('confirmSelection').disabled=selected.size<2;
   for(const button of grid.querySelectorAll('.human-card')){
    const isSelected=selected.has(button.dataset.humanId);
    button.setAttribute('aria-pressed',String(isSelected));
@@ -57,10 +57,13 @@
   const key=[...selected].sort().join('|');
   const combinations={
    'sorcerer|sorceress|warrior':{line:'A senha da sala é Lavanda, mas eu geralmente to trabalhando lá dentro, então preste atenção',signature:'Ass Raja'},
-   'alchemist|oculus|sorceress':{line:'Seu trabalho é apenas pegar o meu lugar simples assim, não me diga que não consegue fazer algo TÃO simples?',signature:'Ass ???'}
+    'alchemist|oculus|sorceress':{line:'Seu trabalho é apenas pegar o meu lugar simples assim, não me diga que não consegue fazer algo TÃO simples?',signature:'Ass ???'},
+    'alchemist|sorcerer|warrior':{line:'Então guardaremos nossos armamentos na segunda camada?.. Certo',signature:'Ass: Guerreiro'},
+    'sorcerer|sorceress':{line:'Mas temos o mesmo titulo? qual o-\nRaja corta sua fala: “Não importa, apenas aceite este destino irmão.”',signature:''},
+    'alchemist|guide':{line:'“Não vejo um fim bom para nós”, diz A Guia.\n“Vamos tentar fazer diferente então”, o Alquimista sorri para a garota.',signature:''}
   };
   const dialogue=combinations[key];
-  document.getElementById('dialogueLine').textContent=dialogue?'“'+dialogue.line+'”':'Nenhuma fala para essa combinação.';
+  document.getElementById('dialogueLine').textContent=dialogue?.line||'Nenhuma fala para essa combinação.';
   document.getElementById('dialogueSignature').textContent=dialogue?.signature||'';
   document.getElementById('dialogueDialog').showModal();
  }
