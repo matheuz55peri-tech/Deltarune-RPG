@@ -43,7 +43,7 @@
       requestAnimationFrame(()=>document.dispatchEvent(new CustomEvent('delta-rpg:toggle-secret-attributes')));
     });
   function showRealm(){realm.hidden=false;realm.classList.remove('secret-revealed');document.body.style.overflow='hidden';}
-  gate.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(password.value.trim()==='Oculto'){try{sessionStorage.setItem('delta-secret-auth','1')}catch(_){ }gate.close();showRealm();}else{error.textContent='A palavra não foi reconhecida.';password.select();}});
+  gate.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(password.value.trim().toUpperCase()==='HUMANO'){try{sessionStorage.setItem('delta-secret-auth','1')}catch(_){ }gate.close();showRealm();}else{error.textContent='A palavra não foi reconhecida.';password.select();}});
   realm.querySelector('#secretPupil').addEventListener('click',()=>{realm.classList.add('secret-revealed');});
   function goBack(){realm.hidden=true;realm.classList.remove('secret-revealed');document.body.style.overflow='';eye.focus();}
   realm.querySelector('#deltaBackToNormal').addEventListener('click',goBack);
