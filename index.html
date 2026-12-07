@@ -131,10 +131,10 @@ main{padding-top:46px}
 .global-chapter-choice.chapter-three-cover{background-image:url('./assets/chapter-covers/3.jpg'),linear-gradient(145deg,rgba(20,14,34,.91),rgba(7,5,16,.94));background-position:center;background-size:cover}
 .global-chapter-choice.chapter-four-cover{background-image:url('./assets/chapter-covers/4.jpg'),linear-gradient(145deg,rgba(20,14,34,.91),rgba(7,5,16,.94));background-position:center;background-size:cover}
 .chapter-four-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
-.global-chapter-choice.chapter-three-cover,.global-chapter-choice.chapter-four-cover{cursor:not-allowed;filter:brightness(.38) saturate(.55)}
-.global-chapter-choice.chapter-three-cover:after,.global-chapter-choice.chapter-four-cover:after{content:'✦ BLOQUEADO';position:absolute;left:12px;right:12px;bottom:12px;color:#aaa4b6;font:8px 'Press Start 2P',monospace;text-align:center;text-shadow:0 2px 8px #000}
+.global-chapter-choice.chapter-three-cover,.global-chapter-choice.chapter-four-cover{cursor:not-allowed;filter:none!important;background-image:linear-gradient(145deg,#09091a,#03040c)!important}
+.global-chapter-choice.chapter-three-cover:after,.global-chapter-choice.chapter-four-cover:after{content:'✦ BLOQUEADO';position:absolute;inset:0;display:grid;place-items:center;color:#aaa4b6;font:8px 'Press Start 2P',monospace;text-align:center;text-shadow:0 2px 8px #000;background:rgba(2,2,10,.96);z-index:4}
 .global-chapter-choice.chapter-three-cover:hover,.global-chapter-choice.chapter-four-cover:hover{transform:none;border-color:rgba(229,224,255,.55);background-color:rgba(7,5,16,.94)}
-.global-chapter-choice.chapter-three-cover .global-chapter-number,.global-chapter-choice.chapter-four-cover .global-chapter-number{z-index:2;opacity:.72}
+.global-chapter-choice.chapter-three-cover .global-chapter-number,.global-chapter-choice.chapter-four-cover .global-chapter-number{z-index:5;opacity:.72}
 .global-chapters-title{font:16px/1.8 'Press Start 2P',monospace;color:#fff;text-shadow:0 0 18px rgba(255,76,108,.55)}
 .global-chapters-subtitle{margin-top:13px;color:#c4bfd9;font-size:12px;letter-spacing:.13em}
 .global-chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px;margin:34px auto 0}
@@ -435,7 +435,7 @@ html[data-theme="forest"] .files-shell{--file-accent:#8ef5cb;--file-border:rgba(
         <button type="button" class="global-chapter-choice chapter-one-cover" aria-label="Selecionar capítulo 1, sem nome" aria-pressed="false"><span class="global-chapter-number" aria-hidden="true">01</span></button>
         <button type="button" class="global-chapter-choice chapter-two-cover" aria-label="Selecionar capítulo 2, sem nome" aria-pressed="false"><span class="global-chapter-number" aria-hidden="true">02</span></button>
         <button type="button" class="global-chapter-choice chapter-three-cover" aria-label="Capítulo 3 bloqueado" aria-pressed="false" aria-disabled="true" disabled><span class="global-chapter-number" aria-hidden="true">03</span></button>
-        <button type="button" class="global-chapter-choice chapter-four-cover" aria-label="Capítulo 4 bloqueado" aria-pressed="false" aria-disabled="true" disabled><video class="chapter-four-media" src="./assets/chapter-covers/4.mp4" muted loop autoplay playsinline aria-hidden="true"></video><span class="global-chapter-number" aria-hidden="true">04</span></button>
+        <button type="button" class="global-chapter-choice chapter-four-cover" aria-label="Capítulo 4 bloqueado" aria-pressed="false" aria-disabled="true" disabled><span class="global-chapter-number" aria-hidden="true">04</span></button>
       </div>
       <p class="global-chapters-status" id="globalChaptersStatus" role="status" aria-live="polite">NENHUM CAPÍTULO SELECIONADO</p>
     </section>
@@ -2691,7 +2691,7 @@ backupBootFinished=true;
 <script src="./assets/menu-sounds-v9.js?v=9" defer></script>
 <script src="./assets/automatic-backups.js?v=1" defer></script>
 <script src="./assets/live-packet-channel.js?v=1" defer></script>
-<script src="./assets/live-sync.js?v=28" defer></script>
+<script src="./assets/live-sync.js?v=29" defer></script>
 <script src="./assets/secret-loot.js?v=23" defer></script>
 <script src="./assets/document-mural.js?v=10" defer></script>
 <script src="./assets/owner-share.js?v=2" defer></script>
