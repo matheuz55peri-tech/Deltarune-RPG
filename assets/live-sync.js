@@ -38,17 +38,13 @@
     }
     chaptersBtn.addEventListener('click',()=>showChapters(chaptersScreen.hidden));
     chaptersBack.addEventListener('click',()=>showChapters(false));
-    const chapterGif=$('chapterTwoGif');
     const CHAPTER_KEY='delta-rpg-selected-chapter';
     function applyChapter(index){
       try{localStorage.setItem(CHAPTER_KEY,String(index+1))}catch(_){ }
       if(index===0){
         document.documentElement.dataset.theme='classic';
         delete document.documentElement.dataset.themeScene;
-        if(chapterGif)chapterGif.hidden=true;
         try{const world=JSON.parse(localStorage.getItem('delta-rpg-worlds-v9')||'{}');world.theme='classic';localStorage.setItem('delta-rpg-worlds-v9',JSON.stringify(world));const old=JSON.parse(localStorage.getItem('delta-rpg-appearance-v1')||'{}');old.theme='classic';localStorage.setItem('delta-rpg-appearance-v1',JSON.stringify(old));}catch(_){ }
-      }else if(index===1){
-        if(chapterGif)chapterGif.hidden=false;
       }
     }
     try{const saved=Number(localStorage.getItem(CHAPTER_KEY));if(saved===1)applyChapter(0);if(saved===2)applyChapter(1)}catch(_){ }
