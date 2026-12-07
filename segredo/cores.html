@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memória Oculta</title>
+  <style>
+    :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#05040d;color:#f7f5ff;font-family:'Courier New',monospace;overflow:hidden}body:before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,rgba(74,43,112,.25),transparent 38%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:auto,28px 28px,28px 28px}.memory{width:min(520px,calc(100vw - 28px));position:relative;z-index:1;text-align:center}.kicker{color:#b5a6ce;font-size:11px;letter-spacing:.25em}.memory h1{font-size:15px;line-height:1.8;margin:12px 0 24px}.board{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.pad{aspect-ratio:1;border:2px solid rgba(255,255,255,.38);cursor:pointer;opacity:.45;transition:opacity .12s,filter .12s,transform .12s}.pad.active{opacity:1;filter:brightness(1.35);transform:scale(.96)}.pad[data-color="pink"]{background:#ff547e}.pad[data-color="cyan"]{background:#54dff2}.pad[data-color="gold"]{background:#ffd76a}.pad[data-color="violet"]{background:#9d78ff}.status{min-height:22px;margin:18px 0 12px;color:#d8d0e8;font-size:12px}.actions{display:flex;justify-content:center;gap:8px}.action{border:1px solid #77679a;background:#17132a;color:#fff;padding:11px 14px;cursor:pointer;font:11px 'Courier New',monospace}.action:hover{border-color:#c1b1e8}.back{position:absolute;left:0;top:-2px;border:0;background:none;color:#a99cbc;cursor:pointer;font:11px 'Courier New',monospace}.revelation{display:none;position:relative}.revelation.active{display:block}.reveal-options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.reveal-option{min-height:180px;border:1px solid #77679a;background:linear-gradient(145deg,#21172f,#090713);color:#fff;cursor:pointer;padding:18px;font-family:inherit}.reveal-option strong{display:block;font:10px 'Press Start 2P',monospace;line-height:1.8}.reveal-option span{display:block;margin-top:14px;color:#cfc4dc;font-size:11px;line-height:1.7}.role-view{display:none}.role-view.active{display:block}.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.role-card{min-height:190px;border:1px solid #77679a;background:rgba(18,13,31,.96);padding:14px 10px;color:#fff}.role-card strong{display:block;font:9px 'Press Start 2P',monospace;line-height:1.8}.role-card span{display:block;margin-top:12px;color:#cfc4dc;font-size:11px;line-height:1.6}.role-actions{margin-top:14px}.memory.revealed .kicker,.memory.revealed h1,.memory.revealed .board,.memory.revealed .status,.memory.revealed .actions{display:none}@media(max-width:480px){.memory h1{font-size:12px}.board{gap:8px}.reveal-options,.role-grid{grid-template-columns:1fr}.role-card{min-height:130px}}
+  </style>
+</head>
+<body>
+  <main class="memory">
+    <button class="back" type="button" id="back">← VOLTAR</button>
+    <div class="kicker">✧ SALA OCULTA</div>
+    <h1>MEMÓRIA DE CORES</h1>
+    <div class="board" role="group" aria-label="Puzzle de memória">
+      <button class="pad" type="button" data-color="pink" aria-label="Cor rosa"></button>
+      <button class="pad" type="button" data-color="cyan" aria-label="Cor ciano"></button>
+      <button class="pad" type="button" data-color="gold" aria-label="Cor dourada"></button>
+      <button class="pad" type="button" data-color="violet" aria-label="Cor violeta"></button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite">Pronto.</p>
+    <div class="actions"><button class="action" type="button" id="start">INICIAR MEMÓRIA DE CORES</button></div>
+    <section class="revelation" id="revelation" aria-label="Escolha uma revelação">
+      <div class="reveal-options">
+        <button type="button" class="reveal-option" data-reveal="a"><strong>REVELAÇÃO A</strong><span>Guerreiro, Feiticeira e Feiticeiro</span></button>
+        <button type="button" class="reveal-option" data-reveal="b"><strong>REVELAÇÃO B</strong><span>Feiticeira, Oculus e Alquimista</span></button>
+      </div>
+      <div class="role-view" id="roleView"><div class="role-grid" id="roleGrid"></div><div class="role-actions"><button class="action" type="button" id="roleBack">VOLTAR ÀS REVELAÇÕES</button></div></div>
+    </section>
+  </main>
+  <script>
+  (()=>{'use strict';try{if(sessionStorage.getItem('delta-human-auth')!=='1')location.replace('../')}catch(_){location.replace('../')}const pads=[...document.querySelectorAll('.pad')],status=document.getElementById('status'),start=document.getElementById('start');let sequence=[],inputIndex=0,running=false,timer=null,round=0;
+  function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+  async function flash(pad){pad.classList.add('active');await wait(280);pad.classList.remove('active');await wait(130)}
+  async function play(){running=true;status.textContent='Observe a sequência.';for(const color of sequence){const pad=pads.find(item=>item.dataset.color===color);await flash(pad)}inputIndex=0;running=false;status.textContent='Repita a sequência.'}
+  function nextRound(){const colors=['pink','cyan','gold','violet'];sequence.push(colors[Math.floor(Math.random()*colors.length)]);play()}
+  start.addEventListener('click',()=>{clearTimeout(timer);sequence=[];start.textContent='REINICIAR';nextRound()});
+  pads.forEach(pad=>pad.addEventListener('click',async()=>{if(running||!sequence.length)return;await flash(pad);if(pad.dataset.color!==sequence[inputIndex]){status.textContent='Sequência incorreta.';sequence=[];round=0;return}inputIndex++;if(inputIndex===sequence.length){round++;if(round>=4){status.textContent='Memória concluída.';sequence=[];await wait(450);const memory=document.querySelector('.memory');memory.classList.add('revealed');document.getElementById('revelation').classList.add('active');return}status.textContent='Correto! Próxima sequência.';await wait(500);nextRound()}}));
+  const roles={
+   a:[['O Guerreiro','Humano I','Último a cair pelas mãos da rainha; lançado ao vazio.'],['A Feiticeira','Humana II','Enfrentaria a rainha e venceria; assassinada pelo Feiticeiro.'],['O Feiticeiro','Humano IX','Responsável pela vitória dos heróis; sua mente se corrompeu.']],
+   b:[['A Feiticeira','Humana II','Enfrentaria a rainha e venceria; assassinada pelo Feiticeiro.'],['O Oculus','Humano V','Enfrentaria Phikova diretamente e desapareceu após a batalha.'],['O Alquimista','Humano IV','Descobria como fazer inimigos esquecerem; torturado pela rainha.']]
+  };
+  document.querySelectorAll('[data-reveal]').forEach(button=>button.addEventListener('click',()=>{const grid=document.getElementById('roleGrid');grid.replaceChildren();for(const [name,roman,role] of roles[button.dataset.reveal]){const card=document.createElement('article');card.className='role-card';card.innerHTML='<strong>'+name+'</strong><span>'+roman+'</span><span>'+role+'</span>';grid.append(card)}document.querySelector('.reveal-options').hidden=true;document.getElementById('roleView').classList.add('active')}));
+  document.getElementById('roleBack').addEventListener('click',()=>{document.querySelector('.reveal-options').hidden=false;document.getElementById('roleView').classList.remove('active')});
+  document.getElementById('back').addEventListener('click',()=>history.length>1?history.back():location.assign('../'));})();
+  </script>
+</body>
+</html>
