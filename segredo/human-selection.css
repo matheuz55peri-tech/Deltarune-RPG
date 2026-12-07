@@ -10,7 +10,7 @@ body{overflow:auto;place-items:start center;padding:34px 14px}
 .human-card{position:relative;display:grid;grid-template-rows:minmax(150px,1fr) auto;min-width:0;min-height:220px;padding:0;overflow:hidden;border:1px solid #73627f;background:#100d1b;color:#f7f1ff;cursor:pointer;text-align:left;font:inherit;transition:border-color .18s,transform .18s,filter .18s}
 .human-card:hover,.human-card:focus-visible{border-color:#d8b5ed;transform:translateY(-2px);outline:none}
 .human-card[aria-pressed="true"]{border:2px solid #f0d7a2;box-shadow:0 0 18px #f0d7a255}
-.human-card:not(.verified) .human-portrait{filter:grayscale(1) brightness(.42)}
+.human-card:not(.verified) .human-portrait{filter:brightness(0)}
 .human-portrait{width:100%;height:100%;min-height:150px;object-fit:contain;object-position:center bottom;background:radial-gradient(ellipse at 50% 70%,#39304b,#100d1b 72%);transition:filter .25s}
 .human-card-info{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;background:#0a0812}
 .human-name{font-size:12px;font-weight:700}
